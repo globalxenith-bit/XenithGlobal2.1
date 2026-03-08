@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Services — Xenith Global</title>
+  <link rel="icon" href="xenith-logo.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--white:#ffffff;--off:#f7f6f3;--off2:#f0efe9;--border:#e8e6df;--muted:#9a9590;--body:#3d3a35;--heading:#1a1714;--navy:#0f2044;--navy2:#1a3460;--blue:#1d5adc;--blue-lt:#e8effe;--accent:#c8832a;--accent-lt:#fdf3e7;--max:1200px;--ff-display:'Playfair Display',Georgia,serif;--ff-body:'Outfit',system-ui,sans-serif;--shadow-sm:0 1px 4px rgba(0,0,0,0.06);--shadow-md:0 4px 24px rgba(0,0,0,0.08);}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;} body{font-family:var(--ff-body);background:var(--white);color:var(--body);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;} a{text-decoration:none;color:inherit;}
+    header{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.97);border-bottom:1px solid var(--border);backdrop-filter:blur(12px);transition:box-shadow .3s;} header.raised{box-shadow:var(--shadow-md);}
+    .nav-inner{max-width:var(--max);margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:68px;}
+    .brand{display:flex;align-items:center;gap:10px;} .brand img{height:36px;} .brand-name{font-family:var(--ff-display);font-weight:700;font-size:1.05rem;letter-spacing:.04em;color:var(--navy);}
+    .main-nav{display:flex;align-items:center;gap:2px;} .main-nav a{font-size:.855rem;font-weight:500;color:var(--body);padding:8px 14px;border-radius:6px;transition:background .18s,color .18s;} .main-nav a:hover{background:var(--off);color:var(--navy);} .main-nav a.active{color:var(--navy);font-weight:600;}
+    .nav-cta{background:var(--navy);color:var(--white)!important;padding:9px 22px!important;border-radius:8px;font-weight:600!important;}
+    .burger{display:none;background:none;border:none;cursor:pointer;padding:8px;} .burger span{display:block;width:22px;height:2px;background:var(--heading);margin:5px 0;border-radius:2px;}
+    .container{max-width:var(--max);margin:auto;padding:0 32px;} section{padding:96px 0;}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:14px;} .eyebrow::before{content:'';width:20px;height:2px;background:var(--blue);border-radius:1px;}
+    h2.display{font-family:var(--ff-display);font-size:clamp(2rem,3.5vw,3rem);font-weight:800;color:var(--heading);line-height:1.12;margin-bottom:18px;} h2.display em{font-style:italic;color:var(--blue);}
+    .lead{font-size:1.05rem;color:var(--muted);line-height:1.8;max-width:580px;}
+    .section-intro{margin-bottom:64px;} .section-intro.center{text-align:center;} .section-intro.center .lead{margin:0 auto;}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .22s;border:none;font-family:var(--ff-body);}
+    .btn-navy{background:var(--navy);color:var(--white);} .btn-navy:hover{background:var(--navy2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(15,32,68,.25);}
+    .btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--heading);} .btn-outline:hover{border-color:var(--navy);color:var(--navy);background:var(--blue-lt);}
+    .btn-white{background:var(--white);color:var(--navy);} .btn-white:hover{background:var(--off);}
+    .btn-outline-white{background:transparent;border:1.5px solid rgba(255,255,255,.3);color:var(--white);} .btn-outline-white:hover{border-color:var(--white);}
+
+    .page-hero{padding:140px 0 80px;background:var(--off);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+    .page-hero::after{content:'XG';position:absolute;right:-20px;top:-20px;font-family:var(--ff-display);font-size:320px;font-weight:800;color:rgba(15,32,68,0.03);line-height:1;pointer-events:none;}
+    .page-hero-inner{max-width:var(--max);margin:auto;padding:0 32px;}
+    .page-hero h1{font-family:var(--ff-display);font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:800;color:var(--heading);line-height:1.08;margin-bottom:20px;max-width:800px;}
+    .page-hero h1 em{font-style:italic;color:var(--blue);}
+    .page-hero p{color:var(--muted);font-size:1.08rem;max-width:620px;line-height:1.78;margin-bottom:36px;}
+    .hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+
+    /* SERVICE BLOCKS - alternating layout */
+    .svc-block{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:28px;transition:box-shadow .25s;}
+    .svc-block:hover{box-shadow:var(--shadow-md);}
+    .svc-block:nth-child(even){direction:rtl;}
+    .svc-block:nth-child(even)>*{direction:ltr;}
+    .svc-info{padding:52px 48px;background:var(--white);}
+    .svc-visual{background:var(--navy);padding:52px 48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
+    .svc-block:nth-child(even) .svc-visual{background:var(--off);}
+    .svc-num-tag{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+    .svc-info h3{font-family:var(--ff-display);font-size:1.55rem;font-weight:700;color:var(--heading);margin-bottom:12px;}
+    .svc-info p{color:var(--muted);line-height:1.75;margin-bottom:20px;font-size:.92rem;}
+    .svc-features{list-style:none;margin-bottom:28px;}
+    .svc-features li{display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--body);padding:7px 0;border-bottom:1px solid var(--off);}
+    .svc-features li:last-child{border-bottom:none;}
+    .svc-features li::before{content:'';width:6px;height:6px;background:var(--blue);border-radius:50%;flex-shrink:0;}
+    .ideal-tag{display:inline-flex;align-items:center;gap:6px;background:var(--accent-lt);color:var(--accent);font-size:.72rem;font-weight:700;padding:5px 12px;border-radius:6px;margin-bottom:20px;border:1px solid rgba(200,131,42,.15);}
+    /* Visual side */
+    .svc-big-icon{font-size:3.5rem;margin-bottom:24px;display:block;}
+    .outcome-list{display:flex;flex-direction:column;gap:10px;}
+    .outcome-item{display:flex;align-items:center;gap:10px;font-size:.85rem;}
+    .outcome-item .oval{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:var(--white);padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:600;white-space:nowrap;}
+    .svc-block:nth-child(even) .outcome-item .oval{background:rgba(15,32,68,.07);border-color:rgba(15,32,68,.1);color:var(--navy);}
+    .svc-visual-label{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:16px;}
+    .svc-block:nth-child(even) .svc-visual-label{color:var(--muted);}
+
+    /* ADVANTAGE */
+    .adv-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:16px;}
+    .adv-pill{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px 20px;text-align:center;transition:all .25s;}
+    .adv-pill:hover{border-color:var(--navy);transform:translateY(-3px);box-shadow:var(--shadow-md);}
+    .adv-pill span{font-size:1.8rem;display:block;margin-bottom:10px;}
+    .adv-pill p{font-size:.78rem;font-weight:600;color:var(--body);}
+
+    .cta-band{background:var(--navy);padding:96px 0;}
+    .cta-band-inner{max-width:760px;margin:auto;padding:0 32px;text-align:center;}
+    .cta-band h2{font-family:var(--ff-display);font-size:clamp(2rem,3vw,2.8rem);font-weight:800;color:var(--white);line-height:1.15;margin-bottom:18px;}
+    .cta-band h2 em{font-style:italic;color:#6fa3f5;}
+    .cta-band p{color:rgba(255,255,255,.65);font-size:1.05rem;line-height:1.75;margin-bottom:36px;}
+    .cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+    footer{background:var(--heading);color:rgba(255,255,255,.7);padding:72px 0 32px;}
+    .footer-grid{max-width:var(--max);margin:auto;padding:0 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:48px;margin-bottom:48px;}
+    .footer-brand img{height:40px;margin-bottom:16px;} .footer-brand p{font-size:.85rem;line-height:1.7;max-width:260px;}
+    .footer-socials{display:flex;gap:8px;margin-top:20px;}
+    .fsoc{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:rgba(255,255,255,.6);transition:all .2s;text-decoration:none;} .fsoc:hover{background:var(--blue);border-color:var(--blue);color:var(--white);}
+    .footer-col h5{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:18px;}
+    .footer-col a{display:block;font-size:.855rem;color:rgba(255,255,255,.65);margin-bottom:10px;transition:color .18s;} .footer-col a:hover{color:var(--white);}
+    .footer-contact-row{display:flex;gap:10px;margin-bottom:12px;font-size:.855rem;align-items:flex-start;} .footer-contact-row span:first-child{color:rgba(255,255,255,.4);flex-shrink:0;}
+    .footer-bottom{max-width:var(--max);margin:auto;padding:24px 32px 0;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:.8rem;}
+    .footer-bottom a{color:rgba(255,255,255,.5);} .footer-bottom a:hover{color:var(--white);}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;} .reveal.in{opacity:1;transform:none;}
+    @media(max-width:1024px){.svc-block,.svc-block:nth-child(even){grid-template-columns:1fr;direction:ltr;} .svc-block:nth-child(even)>*{direction:ltr;} .adv-row{grid-template-columns:1fr 1fr;} .footer-grid{grid-template-columns:1fr 1fr;}}
+    @media(max-width:700px){.burger{display:block;}.main-nav{display:none;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--border);padding:12px 16px 20px;box-shadow:var(--shadow-md);}.main-nav.open{display:flex;}.main-nav a{padding:12px;width:100%;}.footer-grid{grid-template-columns:1fr;}section{padding:64px 0;}.container{padding:0 20px;}.svc-info{padding:32px 24px;}.svc-visual{padding:32px 24px;}}
+  </style>
+</head>
+<body>
+<header id="hdr">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><img src="xenith-logo.png" alt="Xenith Global"><span class="brand-name">XENITH GLOBAL</span></a>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html" class="active">Services</a><a href="case-studies.html">Case Studies</a><a href="industries.html">Industries</a><a href="work-with-us.html">Work With Us</a><a href="contact.html" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow">Services</div>
+    <h1>Transforming Businesses Through <em>Strategy,</em> Technology & Data</h1>
+    <p>Five specialized divisions, each designed to solve a unique growth challenge — delivered with precision, backed by data, and measured by outcomes.</p>
+    <div class="hero-btns">
+      <a href="contact.html" class="btn btn-navy">Get a Consultation</a>
+      <a href="#services" class="btn btn-outline">Explore Services ↓</a>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="container">
+    <div class="section-intro center reveal">
+      <div class="eyebrow">Our Portfolio</div>
+      <h2 class="display">Five Divisions. <em>One Purpose</em> — Your Growth.</h2>
+      <p class="lead">Every division is designed to activate a unique dimension of your business growth — from sales to systems to strategy.</p>
+    </div>
+
+    <div class="svc-block reveal">
+      <div class="svc-info">
+        <div class="svc-num-tag">01 — Business Growth</div>
+        <div class="ideal-tag">★ Ideal for Finance, Startups, Service Providers</div>
+        <h3>Business Growth Handling</h3>
+        <p>We act as your third-party business development team — managing sales, partnerships, and lead generation from outreach to closure, increasing revenue without expanding headcount.</p>
+        <ul class="svc-features">
+          <li>End-to-end lead generation and qualification</li>
+          <li>Sales pipeline management and reporting</li>
+          <li>Market positioning and outreach strategy</li>
+          <li>Partnership and channel development</li>
+        </ul>
+        <a href="contact.html" class="btn btn-navy">Partner With Us →</a>
+      </div>
+      <div class="svc-visual">
+        <span class="svc-big-icon">📈</span>
+        <div class="svc-visual-label">Outcomes Delivered</div>
+        <div class="outcome-list">
+          <div class="outcome-item"><span class="oval">125% Sales Growth</span></div>
+          <div class="outcome-item"><span class="oval">35% Client Acquisition ↑</span></div>
+          <div class="outcome-item"><span class="oval">2× Conversion Rate</span></div>
+          <div class="outcome-item"><span class="oval">28% Lower CAC</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-block reveal">
+      <div class="svc-info">
+        <div class="svc-num-tag">02 — ERP & Automation</div>
+        <div class="ideal-tag">★ Ideal for SMEs, Manufacturers, Service Companies</div>
+        <h3>ERP & Business Process Automation</h3>
+        <p>Custom ERP solutions tailored to your workflow — automate operations, streamline reporting, and eliminate manual inefficiency with intelligent systems built to scale.</p>
+        <ul class="svc-features">
+          <li>ERP deployment (Zoho, Odoo, Tally, custom builds)</li>
+          <li>Process mapping and workflow optimization</li>
+          <li>Data integration and dashboard automation</li>
+          <li>Employee training and post-implementation support</li>
+        </ul>
+        <a href="contact.html" class="btn btn-navy">Explore ERP Solutions →</a>
+      </div>
+      <div class="svc-visual">
+        <span class="svc-big-icon">⚙️</span>
+        <div class="svc-visual-label">Outcomes Delivered</div>
+        <div class="outcome-list">
+          <div class="outcome-item"><span class="oval">60% Efficiency Gain</span></div>
+          <div class="outcome-item"><span class="oval">50% Faster Onboarding</span></div>
+          <div class="outcome-item"><span class="oval">99% Client Retention</span></div>
+          <div class="outcome-item"><span class="oval">Zero Manual Errors</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-block reveal">
+      <div class="svc-info">
+        <div class="svc-num-tag">03 — Financial Strategy</div>
+        <div class="ideal-tag">★ Ideal for Finance-Driven Orgs & Startups</div>
+        <h3>Financial Strategy & Analytics</h3>
+        <p>Combine financial intelligence with strategic modeling to make informed, profitable decisions — from cash flow optimization to investor-ready reporting and KPI tracking.</p>
+        <ul class="svc-features">
+          <li>Business modeling and financial forecasting</li>
+          <li>Custom financial dashboards and reporting</li>
+          <li>Cost optimization and profitability analysis</li>
+          <li>KPI tracking and investor reporting</li>
+        </ul>
+        <a href="contact.html" class="btn btn-navy">Talk to Our Experts →</a>
+      </div>
+      <div class="svc-visual">
+        <span class="svc-big-icon">💹</span>
+        <div class="svc-visual-label">Outcomes Delivered</div>
+        <div class="outcome-list">
+          <div class="outcome-item"><span class="oval">40% Faster Reporting</span></div>
+          <div class="outcome-item"><span class="oval">25% Better Allocation</span></div>
+          <div class="outcome-item"><span class="oval">Predictive Forecasting</span></div>
+          <div class="outcome-item"><span class="oval">Full P&L Transparency</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-block reveal">
+      <div class="svc-info">
+        <div class="svc-num-tag">04 — Data Intelligence</div>
+        <div class="ideal-tag">★ Ideal for Any Analytics-Driven Business</div>
+        <h3>Data Intelligence & Insights</h3>
+        <p>Transform raw information into actionable intelligence — Power BI dashboards, predictive analytics, automated ETL pipelines, and real-time decision support systems.</p>
+        <ul class="svc-features">
+          <li>Data mining, cleaning and ETL pipelines</li>
+          <li>Market and consumer research</li>
+          <li>Power BI and Google Data Studio dashboards</li>
+          <li>Predictive and performance analytics</li>
+        </ul>
+        <a href="contact.html" class="btn btn-navy">Unlock Data Intelligence →</a>
+      </div>
+      <div class="svc-visual">
+        <span class="svc-big-icon">🔍</span>
+        <div class="svc-visual-label">Outcomes Delivered</div>
+        <div class="outcome-list">
+          <div class="outcome-item"><span class="oval">2 days → 30 min Reports</span></div>
+          <div class="outcome-item"><span class="oval">100% Dashboard Accuracy</span></div>
+          <div class="outcome-item"><span class="oval">37% Satisfaction ↑</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-block reveal">
+      <div class="svc-info">
+        <div class="svc-num-tag">05 — Trade Consulting</div>
+        <div class="ideal-tag">★ Ideal for Exporters & Global Traders</div>
+        <h3>Import & Export Consulting</h3>
+        <p>Navigate global trade with confidence — from buyer verification and logistics to compliance documentation and market expansion strategy, end to end.</p>
+        <ul class="svc-features">
+          <li>Buyer and supplier research & verification</li>
+          <li>Export documentation and compliance</li>
+          <li>Freight, logistics and customs coordination</li>
+          <li>Trade strategy and global market entry</li>
+        </ul>
+        <a href="contact.html" class="btn btn-navy">Consult Trade Experts →</a>
+      </div>
+      <div class="svc-visual">
+        <span class="svc-big-icon">🌍</span>
+        <div class="svc-visual-label">Outcomes Delivered</div>
+        <div class="outcome-list">
+          <div class="outcome-item"><span class="oval">70% Fewer Doc Errors</span></div>
+          <div class="outcome-item"><span class="oval">3 New Markets (4 months)</span></div>
+          <div class="outcome-item"><span class="oval">85% → 98% Ship Rate</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--off);border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="section-intro center reveal">
+      <div class="eyebrow">Our Advantage</div>
+      <h2 class="display">The Xenith Global <em>Difference</em></h2>
+    </div>
+    <div class="adv-row">
+      <div class="adv-pill reveal"><span>🚀</span><p>Execution-First</p></div>
+      <div class="adv-pill reveal"><span>🔁</span><p>End-to-End Delivery</p></div>
+      <div class="adv-pill reveal"><span>🏭</span><p>Multi-Industry</p></div>
+      <div class="adv-pill reveal"><span>📊</span><p>Data-Driven</p></div>
+      <div class="adv-pill reveal"><span>🌐</span><p>Global Mindset</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="cta-band-inner reveal">
+    <h2>Let's Build Your Growth Strategy. <em>Together.</em></h2>
+    <p>Whether you're scaling, automating, or expanding — Xenith Global is your execution partner for measurable results.</p>
+    <div class="cta-btns">
+      <a href="contact.html" class="btn btn-white">Book a Consultation</a>
+      <a href="case-studies.html" class="btn btn-outline-white">View Case Studies →</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><img src="xenith-logo.png" alt="Xenith Global"><p>Empowering businesses with technology, strategy, and data intelligence to achieve measurable, sustainable growth.</p><div class="footer-socials"><a class="fsoc" href="https://linkedin.com" target="_blank">in</a><a class="fsoc" href="/cdn-cgi/l/email-protection#cba8a4a5a5aea8bf8bb3aea5a2bfa3aca7a4a9aaa7e5a8a4a6">✉</a><a class="fsoc" href="#">𝕏</a></div></div>
+    <div class="footer-col"><h5>Company</h5><a href="about.html">About Us</a><a href="services.html">Services</a><a href="industries.html">Industries</a><a href="case-studies.html">Case Studies</a><a href="work-with-us.html">Work With Us</a></div>
+    <div class="footer-col"><h5>Services</h5><a href="services.html">Business Growth</a><a href="services.html">ERP & Automation</a><a href="services.html">Financial Strategy</a><a href="services.html">Data Intelligence</a><a href="services.html">Trade Consulting</a></div>
+    <div class="footer-col"><h5>Contact</h5><div class="footer-contact-row"><span>📍</span><span>Hyderabad, Telangana, India</span></div><div class="footer-contact-row"><span>✉️</span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="13707c7d7d767067536b767d7a677b747f7c71727f3d707c7e">[email&#160;protected]</a></span></div><div class="footer-contact-row"><span>📞</span><span>+91 9XXXXXXXXX</span></div></div>
+  </div>
+  <div class="footer-bottom"><div>© 2025 Xenith Global. All Rights Reserved.</div><div><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a></div></div>
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const hdr=document.getElementById('hdr');window.addEventListener('scroll',()=>hdr.classList.toggle('raised',window.scrollY>20));
+  document.getElementById('burger').addEventListener('click',()=>document.getElementById('main-nav').classList.toggle('open'));
+  co

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>About Us — Xenith Global</title>
+  <link rel="icon" href="xenith-logo.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--white:#ffffff;--off:#f7f6f3;--off2:#f0efe9;--border:#e8e6df;--muted:#9a9590;--body:#3d3a35;--heading:#1a1714;--navy:#0f2044;--navy2:#1a3460;--blue:#1d5adc;--blue-lt:#e8effe;--accent:#c8832a;--accent-lt:#fdf3e7;--max:1200px;--ff-display:'Playfair Display',Georgia,serif;--ff-body:'Outfit',system-ui,sans-serif;--shadow-sm:0 1px 4px rgba(0,0,0,0.06);--shadow-md:0 4px 24px rgba(0,0,0,0.08);--shadow-lg:0 12px 48px rgba(0,0,0,0.12);--radius:12px;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;font-size:16px;}
+    body{font-family:var(--ff-body);background:var(--white);color:var(--body);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+    a{text-decoration:none;color:inherit;}
+    header{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.97);border-bottom:1px solid var(--border);backdrop-filter:blur(12px);transition:box-shadow .3s;}
+    header.raised{box-shadow:var(--shadow-md);}
+    .nav-inner{max-width:var(--max);margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:68px;}
+    .brand{display:flex;align-items:center;gap:10px;}
+    .brand img{height:36px;}
+    .brand-name{font-family:var(--ff-display);font-weight:700;font-size:1.05rem;letter-spacing:.04em;color:var(--navy);}
+    .main-nav{display:flex;align-items:center;gap:2px;}
+    .main-nav a{font-size:.855rem;font-weight:500;color:var(--body);padding:8px 14px;border-radius:6px;transition:background .18s,color .18s;letter-spacing:.01em;}
+    .main-nav a:hover{background:var(--off);color:var(--navy);}
+    .main-nav a.active{color:var(--navy);font-weight:600;}
+    .nav-cta{background:var(--navy);color:var(--white)!important;padding:9px 22px!important;border-radius:8px;font-weight:600!important;transition:background .2s,transform .2s!important;}
+    .nav-cta:hover{background:var(--navy2)!important;transform:translateY(-1px);}
+    .burger{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+    .burger span{display:block;width:22px;height:2px;background:var(--heading);margin:5px 0;border-radius:2px;}
+    .container{max-width:var(--max);margin:auto;padding:0 32px;}
+    section{padding:96px 0;}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:14px;}
+    .eyebrow::before{content:'';width:20px;height:2px;background:var(--blue);border-radius:1px;}
+    h2.display{font-family:var(--ff-display);font-size:clamp(2rem,3.5vw,3rem);font-weight:800;color:var(--heading);line-height:1.12;margin-bottom:18px;}
+    h2.display em{font-style:italic;color:var(--blue);}
+    .lead{font-size:1.05rem;color:var(--muted);line-height:1.8;max-width:580px;}
+    .section-intro{margin-bottom:64px;}.section-intro.center{text-align:center;}.section-intro.center .lead{margin:0 auto;}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:8px;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .22s;border:none;font-family:var(--ff-body);letter-spacing:.01em;}
+    .btn-navy{background:var(--navy);color:var(--white);}
+    .btn-navy:hover{background:var(--navy2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(15,32,68,0.25);}
+    .btn-outline{background:transparent;border:1.5px solid var(--border);color:var(--heading);}
+    .btn-outline:hover{border-color:var(--navy);color:var(--navy);background:var(--blue-lt);}
+
+    /* PAGE HERO */
+    .page-hero{padding:140px 0 80px;background:var(--off);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+    .page-hero::after{content:'XG';position:absolute;right:-20px;top:-20px;font-family:var(--ff-display);font-size:320px;font-weight:800;color:rgba(15,32,68,0.03);line-height:1;pointer-events:none;}
+    .page-hero-inner{max-width:var(--max);margin:auto;padding:0 32px;}
+    .page-hero h1{font-family:var(--ff-display);font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:800;color:var(--heading);line-height:1.08;margin-bottom:20px;max-width:800px;}
+    .page-hero h1 em{font-style:italic;color:var(--blue);}
+    .page-hero p{color:var(--muted);font-size:1.08rem;max-width:620px;line-height:1.78;margin-bottom:36px;}
+    .hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+
+    /* STORY */
+    .story-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:start;}
+    .story-text h3{font-family:var(--ff-display);font-size:1.6rem;font-weight:700;color:var(--heading);margin-bottom:16px;}
+    .story-text p{color:var(--muted);line-height:1.8;margin-bottom:16px;}
+    blockquote.pull{border-left:3px solid var(--accent);padding:16px 20px;background:var(--accent-lt);border-radius:0 8px 8px 0;margin:24px 0;font-family:var(--ff-display);font-size:1.05rem;font-style:italic;color:var(--heading);line-height:1.6;}
+
+    /* FOUNDER */
+    .founder-box{background:var(--off);border-radius:20px;padding:40px;border:1px solid var(--border);}
+    .founder-avatar{width:72px;height:72px;border-radius:14px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-family:var(--ff-display);font-size:1.4rem;font-weight:700;color:var(--white);margin-bottom:20px;}
+    .founder-name{font-family:var(--ff-display);font-size:1.2rem;font-weight:700;color:var(--heading);margin-bottom:4px;}
+    .founder-role{font-size:.82rem;color:var(--blue);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:20px;}
+    .founder-quote{font-size:.92rem;color:var(--body);line-height:1.75;border-top:1px solid var(--border);padding-top:20px;font-style:italic;}
+    .founder-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+    .ftag{background:var(--blue-lt);color:var(--blue);font-size:.73rem;font-weight:600;padding:5px 12px;border-radius:20px;border:1px solid rgba(29,90,220,.12);}
+
+    /* MISSION VISION */
+    .mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+    .mv-card{border-radius:16px;padding:40px;position:relative;}
+    .mv-card.mission{background:var(--navy);color:var(--white);}
+    .mv-card.vision{background:var(--off);border:1px solid var(--border);}
+    .mv-icon{font-size:2.4rem;margin-bottom:16px;display:block;}
+    .mv-card h3{font-family:var(--ff-display);font-size:1.4rem;font-weight:700;margin-bottom:12px;}
+    .mv-card.mission h3{color:var(--white);}
+    .mv-card.vision h3{color:var(--heading);}
+    .mv-card p{line-height:1.75;font-size:.92rem;}
+    .mv-card.mission p{color:rgba(255,255,255,.7);}
+    .mv-card.vision p{color:var(--muted);}
+
+    /* VALUES */
+    .values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+    .val-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:32px 24px;transition:all .25s;}
+    .val-card:hover{border-color:var(--navy);transform:translateY(-4px);box-shadow:var(--shadow-md);}
+    .val-letter{font-family:var(--ff-display);font-size:3.5rem;font-weight:800;color:var(--border);line-height:1;margin-bottom:8px;transition:color .25s;}
+    .val-card:hover .val-letter{color:var(--blue);}
+    .val-card h4{font-weight:700;color:var(--heading);margin-bottom:8px;font-size:.95rem;}
+    .val-card p{font-size:.83rem;color:var(--muted);line-height:1.65;}
+
+    /* WHY */
+    .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+    .why-card{background:var(--off);border:1px solid var(--border);border-radius:14px;padding:28px;display:flex;gap:14px;transition:all .25s;}
+    .why-card:hover{border-color:var(--navy);background:var(--white);box-shadow:var(--shadow-sm);}
+    .wi{font-size:1.4rem;flex-shrink:0;}
+    .why-card h4{font-weight:700;color:var(--heading);margin-bottom:4px;font-size:.9rem;}
+    .why-card p{font-size:.82rem;color:var(--muted);line-height:1.6;}
+
+    /* CTA */
+    .cta-band{background:var(--navy);padding:96px 0;}
+    .cta-band-inner{max-width:760px;margin:auto;padding:0 32px;text-align:center;}
+    .cta-band h2{font-family:var(--ff-display);font-size:clamp(2rem,3vw,2.8rem);font-weight:800;color:var(--white);line-height:1.15;margin-bottom:18px;}
+    .cta-band h2 em{font-style:italic;color:#6fa3f5;}
+    .cta-band p{color:rgba(255,255,255,.65);font-size:1.05rem;line-height:1.75;margin-bottom:36px;}
+    .cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+    .btn-white{background:var(--white);color:var(--navy);}
+    .btn-white:hover{background:var(--off);transform:translateY(-2px);}
+    .btn-outline-white{background:transparent;border:1.5px solid rgba(255,255,255,.3);color:var(--white);}
+    .btn-outline-white:hover{border-color:var(--white);background:rgba(255,255,255,.08);}
+
+    footer{background:var(--heading);color:rgba(255,255,255,.7);padding:72px 0 32px;}
+    .footer-grid{max-width:var(--max);margin:auto;padding:0 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:48px;margin-bottom:48px;}
+    .footer-brand img{height:40px;margin-bottom:16px;}
+    .footer-brand p{font-size:.85rem;line-height:1.7;max-width:260px;}
+    .footer-socials{display:flex;gap:8px;margin-top:20px;}
+    .fsoc{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:rgba(255,255,255,.6);transition:all .2s;text-decoration:none;}
+    .fsoc:hover{background:var(--blue);border-color:var(--blue);color:var(--white);}
+    .footer-col h5{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:18px;}
+    .footer-col a{display:block;font-size:.855rem;color:rgba(255,255,255,.65);margin-bottom:10px;transition:color .18s;}
+    .footer-col a:hover{color:var(--white);}
+    .footer-contact-row{display:flex;gap:10px;margin-bottom:12px;font-size:.855rem;align-items:flex-start;}
+    .footer-contact-row span:first-child{color:rgba(255,255,255,.4);flex-shrink:0;}
+    .footer-bottom{max-width:var(--max);margin:auto;padding:24px 32px 0;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:.8rem;}
+    .footer-bottom a{color:rgba(255,255,255,.5);}
+    .footer-bottom a:hover{color:var(--white);}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+    .reveal.in{opacity:1;transform:none;}
+    @media(max-width:1024px){.story-grid{grid-template-columns:1fr;gap:40px;}.mv-grid{grid-template-columns:1fr;}.values-grid{grid-template-columns:1fr 1fr;}.footer-grid{grid-template-columns:1fr 1fr;}}
+    @media(max-width:700px){.burger{display:block;}.main-nav{display:none;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--border);padding:12px 16px 20px;box-shadow:var(--shadow-md);}.main-nav.open{display:flex;}.main-nav a{padding:12px 14px;width:100%;}.why-grid{grid-template-columns:1fr;}.values-grid{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}section{padding:64px 0;}.container{padding:0 20px;}.page-hero{padding:120px 0 60px;}}
+  </style>
+</head>
+<body>
+<header id="hdr">
+  <div class="nav-inner">
+    <a href="index.html" class="brand"><img src="xenith-logo.png" alt="Xenith Global"><span class="brand-name">XENITH GLOBAL</span></a>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav">
+      <a href="index.html">Home</a><a href="about.html" class="active">About</a><a href="services.html">Services</a><a href="case-studies.html">Case Studies</a><a href="industries.html">Industries</a><a href="work-with-us.html">Work With Us</a><a href="contact.html" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    <div class="eyebrow">Our Story</div>
+    <h1>Building <em>Intelligent Growth</em> for Modern Businesses</h1>
+    <p>At Xenith Global, we blend strategy, technology, and execution to help organizations unlock data-driven growth — operating as your extended growth partner, not just a consultant.</p>
+    <div class="hero-btns">
+      <a href="#founder" class="btn btn-navy">Meet Our Founder</a>
+      <a href="services.html" class="btn btn-outline">Explore Services →</a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="story-grid">
+      <div class="reveal">
+        <div class="eyebrow">Our Origin</div>
+        <h2 class="display">From Global Trade to <em>Global Transformation</em></h2>
+        <p>Xenith Global was founded with a vision to simplify business growth across industries. What began as hands-on experience in international trade and export operations has evolved into a multi-vertical consulting and execution firm — where data, technology, and financial intelligence converge.</p>
+        <p>Our founder's experience in ERP systems, financial management, and global operations inspired Xenith Global's unique model: combining business acumen with execution excellence.</p>
+        <blockquote class="pull">"We don't just advise — we execute, analyze, and scale results."</blockquote>
+        <p>Today, Xenith Global works with clients across finance, manufacturing, technology, and global trade, helping them achieve measurable, sustainable growth.</p>
+      </div>
+      <div id="founder" class="reveal">
+        <div class="founder-box">
+          <div class="founder-avatar">MS</div>
+          <div class="founder-name">Mohit Singh</div>
+          <div class="founder-role">Founder & CEO</div>
+          <p class="founder-quote">"Businesses today don't fail because of lack of ideas — they fail because they can't align strategy, data, and execution at the same pace. At Xenith Global, we bridge that gap. We turn insight into action and potential into performance."</p>
+          <div class="founder-tags">
+            <span class="ftag">ERP Implementation</span>
+            <span class="ftag">International Trade</span>
+            <span class="ftag">Financial Strategy</span>
+            <span class="ftag">Data Analytics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--off);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-intro center reveal">
+      <div class="eyebrow">Purpose</div>
+      <h2 class="display">Our Mission & <em>Vision</em></h2>
+    </div>
+    <div class="mv-grid">
+      <div class="mv-card mission reveal">
+        <span class="mv-icon">🎯</span>
+        <h3>Our Mission</h3>
+        <p>To empower businesses with the right combination of technology, strategy, and data intelligence — transforming complexity into clarity and ambition into growth.</p>
+      </div>
+      <div class="mv-card vision reveal">
+        <span class="mv-icon">🌐</span>
+        <h3>Our Vision</h3>
+        <p>To become a global leader in business transformation consulting, where data and execution power every client's success story across industries and borders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-intro center reveal">
+      <div class="eyebrow">What We Stand For</div>
+      <h2 class="display">Our Core <em>Values</em></h2>
+      <p class="lead">Four principles guiding every decision, engagement, and outcome at Xenith Global.</p>
+    </div>
+    <div class="values-grid">
+      <div class="val-card reveal"><div class="val-letter">I</div><h4>Integrity</h4><p>We operate with full transparency and accountability in every engagement.</p></div>
+      <div class="val-card reveal"><div class="val-letter">I</div><h4>Intelligence</h4><p>Every solution is backed by data, research, and rigorous analysis.</p></div>
+      <div class="val-card reveal"><div class="val-letter">I</div><h4>Innovation</h4><p>We embrace new technologies to deliver modern, future-proof results.</p></div>
+      <div class="val-card reveal"><div class="val-letter">I</div><h4>Impact</h4><p>Our success is measured entirely by the outcomes we create for clients.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--off);border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="section-intro center reveal">
+      <div class="eyebrow">Our Advantage</div>
+      <h2 class="display">Why Choose <em>Xenith Global</em></h2>
+      <p class="lead">What makes us different is not just what we do — but how we become a true partner to our clients.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="wi">🏆</div><div><h4>Multi-Domain Expertise</h4><p>Deep experience across finance, technology, and trade operations.</p></div></div>
+      <div class="why-card reveal"><div class="wi">⚡</div><div><h4>Execution-Driven</h4><p>We don't just consult — we implement and deliver measurable outcomes.</p></div></div>
+      <div class="why-card reveal"><div class="wi">📊</div><div><h4>Data at the Core</h4><p>Every decision backed by analytics and real-time performance data.</p></div></div>
+      <div class="why-card reveal"><div class="wi">🌍</div><div><h4>Global Perspective</h4><p>International business experience with deep local market understanding.</p></div></div>
+      <div class="why-card reveal"><div class="wi">🤝</div><div><h4>Long-Term Partnership</h4><p>We scale with you — aligning our success directly with yours.</p></div></div>
+      <div class="why-card reveal"><div class="wi">🔄</div><div><h4>Adaptive Models</h4><p>Flexible engagement structures built for your timeline and budget.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="cta-band-inner reveal">
+    <div class="eyebrow" style="justify-content:center;color:rgba(255,255,255,.5)"><span style="background:rgba(255,255,255,.3)"></span>Get Started</div>
+    <h2>Ready to <em>Accelerate</em> Your Business Growth?</h2>
+    <p>Let's discuss how Xenith Global can bring technology, strategy, and intelligence together for your next phase.</p>
+    <div class="cta-btns">
+      <a href="services.html" class="btn btn-outline-white">Explore Services</a>
+      <a href="contact.html" class="btn btn-white">Book a Consultation</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><img src="xenith-logo.png" alt="Xenith Global"><p>Empowering businesses with technology, strategy, and data intelligence to achieve measurable, sustainable growth.</p><div class="footer-socials"><a class="fsoc" href="https://linkedin.com" target="_blank">in</a><a class="fsoc" href="/cdn-cgi/l/email-protection#24474b4a4a414750645c414a4d504c43484b4645480a474b49">✉</a><a class="fsoc" href="#">𝕏</a></div></div>
+    <div class="footer-col"><h5>Company</h5><a href="about.html">About Us</a><a href="services.html">Services</a><a href="industries.html">Industries</a><a href="case-studies.html">Case Studies</a><a href="work-with-us.html">Work With Us</a></div>
+    <div class="footer-col"><h5>Services</h5><a href="services.html">Business Growth</a><a href="services.html">ERP & Automation</a><a href="services.html">Financial Strategy</a><a href="services.html">Data Intelligence</a><a href="services.html">Trade Consulting</a></div>
+    <div class="footer-col"><h5>Contact</h5><div class="footer-contact-row"><span>📍</span><span>Hyderabad, Telangana, India</span></div><div class="footer-contact-row"><span>✉️</span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7f1c1011111a1c0b3f071a11160b171813101d1e13511c1012">[email&#160;protected]</a></span></div><div class="footer-contact-row"><span>📞</span><span>+91 9XXXXXXXXX</span></div></div>
+  </div>
+  <div class="footer-bottom"><div>© 2025 Xenith Global. All Rights Reserved.</div><div><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a></div></div>
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const hdr=document.getElementById('hdr');
+  window.addEventListener('scroll',()=>hdr.classList.toggle('raised',window.scrollY>20));
+  document.getElementById('burger').addEventListener('click',()=>document.getElementById('main-nav').classList.toggle('open'));
+  co

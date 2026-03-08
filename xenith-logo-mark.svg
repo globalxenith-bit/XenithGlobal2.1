@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c8912a"/>
+      <stop offset="50%" stop-color="#e8b86d"/>
+      <stop offset="100%" stop-color="#c8912a"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1a4fd6"/>
+      <stop offset="100%" stop-color="#4a90f5"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e1018"/>
+      <stop offset="100%" stop-color="#1c2030"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="96" fill="url(#g3)"/>
+  
+  <!-- Outer hex ring (thin stroke) -->
+  <polygon points="100,8 182,54 182,146 100,192 18,146 18,54" 
+    fill="none" stroke="url(#g1)" stroke-width="1.5" opacity="0.6"/>
+  
+  <!-- Inner hex (slightly smaller) -->
+  <polygon points="100,22 168,61 168,139 100,178 32,139 32,61" 
+    fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+
+  <!-- The XG monogram: Bold angular X -->
+  <!-- Left-top to right-bottom diagonal (gold) -->
+  <path d="M55,55 L88,88 L55,145" fill="none" stroke="url(#g1)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M145,55 L112,88 L145,145" fill="none" stroke="url(#g1)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Center diamond accent -->
+  <polygon points="100,78 112,100 100,122 88,100" fill="url(#g2)" opacity="0.9"/>
+  
+  <!-- Rising arrow through center (blue) -->
+  <line x1="100" y1="140" x2="100" y2="72" stroke="url(#g2)" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="100,58 92,74 108,74" fill="url(#g2)"/>
+  
+  <!-- Corner dots on hexagon vertices -->
+  <circle cx="100" cy="8" r="3" fill="url(#g1)" opacity="0.8"/>
+  <circle cx="182" cy="54" r="3" fill="url(#g1)" opacity="0.6"/>
+  <circle cx="182" cy="146" r="3" fill="url(#g1)" opacity="0.6"/>
+  <circle cx="100" cy="192" r="3" fill="url(#g1)" opacity="0.8"/>
+  <circle cx="18" cy="146" r="3" fill="url(#g1)" opacity="0.6"/>
+  <circle cx="18" cy="54" r="3" fill="url(#g1)" opacity="0.6"/>
+</svg>

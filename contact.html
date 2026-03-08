@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Contact — Xenith Global</title>
+  <meta name="description" content="Get in touch with Xenith Global. Book a consultation, share your challenge, or start a partnership."/>
+  <link rel="icon" href="xenith-logo.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--navy:#0f2044;--navy2:#1a3460;--cyan:#00e5ff;--cyan2:#00bcd4;--blue:#1565c0;--blue2:#1a73e8;--gray:#3d3a35;--gray2:#9a9590;--white:#ffffff;--max:1200px;--ff-head:'Syne',sans-serif;--ff-body:'DM Sans',sans-serif;}
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:var(--ff-body);background:var(--white);color:var(--body);line-height:1.65;overflow-x:hidden;}
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:0.4;}
+    header{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 40px;transition:all .4s ease;}
+    header.scrolled{background:rgba(7,13,26,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,229,255,0.08);box-shadow:0 4px 40px rgba(0,0,0,0.4);}
+    .nav{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;align-items:center;padding:20px 0;}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .brand img{height:40px;filter:drop-shadow(0 0 8px rgba(0,229,255,0.4));}
+    .brand-text{font-family:var(--ff-head);font-weight:800;font-size:1.1rem;letter-spacing:.05em;background:linear-gradient(135deg,var(--cyan),var(--blue2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    nav{display:flex;align-items:center;gap:6px;}
+    nav a{color:var(--gray);text-decoration:none;font-weight:500;font-size:.88rem;letter-spacing:.03em;padding:7px 14px;border-radius:6px;transition:all .2s;}
+    nav a:hover{color:var(--cyan);background:rgba(0,229,255,0.06);}
+    nav a.active{color:var(--cyan);}
+    .nav-cta{background:linear-gradient(135deg,var(--cyan2),var(--blue2));color:var(--white)!important;padding:9px 20px!important;border-radius:8px;font-weight:600!important;box-shadow:0 0 20px rgba(0,188,212,0.3);}
+    .menu-toggle{display:none;background:none;border:none;color:var(--cyan);font-size:1.5rem;cursor:pointer;}
+    section{padding:100px 40px;}
+    .container{max-width:var(--max);margin:auto;}
+    h1,h2,h3,h4{font-family:var(--ff-head);}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:10px;font-weight:600;font-size:.92rem;text-decoration:none;transition:all .3s ease;cursor:pointer;border:none;font-family:var(--ff-body);}
+    .btn-primary{background:linear-gradient(135deg,var(--cyan2),var(--blue2));color:var(--white);box-shadow:0 4px 24px rgba(0,188,212,0.35);}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,188,212,0.5);}
+    .section-label{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px;}
+    h2.section-title{font-family:var(--ff-head);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;color:var(--white);line-height:1.15;margin-bottom:16px;}
+    .section-sub{color:var(--gray2);max-width:600px;font-size:1rem;line-height:1.75;}
+
+    .page-hero{min-height:50vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:160px 40px 80px;}
+    .page-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(21,101,192,0.15) 0%,transparent 60%),linear-gradient(160deg,#070d1a 0%,#0a1220 50%,#070d1a 100%);}
+    .page-hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 30%,transparent 80%);}
+    .page-hero-content{position:relative;z-index:2;max-width:var(--max);margin:auto;text-align:center;}
+    .page-hero h1{font-family:var(--ff-head);font-size:clamp(2.2rem,4vw,3.4rem);font-weight:800;color:var(--white);line-height:1.1;margin-bottom:20px;}
+    .page-hero h1 .accent{background:linear-gradient(135deg,var(--cyan),#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .page-hero p{color:var(--gray2);font-size:1.1rem;max-width:680px;margin:0 auto;}
+    .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.2);color:var(--cyan);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:20px;margin-bottom:24px;}
+    .hero-tag::before{content:'';width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+
+    /* CONTACT LAYOUT */
+    .contact-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start;}
+    .contact-info-side{}
+    .contact-info-side h3{font-family:var(--ff-head);font-size:1.5rem;font-weight:800;color:var(--white);margin-bottom:12px;}
+    .contact-info-side p{color:var(--gray2);line-height:1.75;margin-bottom:32px;}
+    .info-cards{display:flex;flex-direction:column;gap:16px;margin-bottom:32px;}
+    .info-card{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:20px;transition:all .3s;}
+    .info-card:hover{border-color:rgba(0,229,255,0.2);}
+    .info-card-icon{width:44px;height:44px;background:linear-gradient(135deg,rgba(0,229,255,0.12),rgba(21,101,192,0.12));border:1px solid rgba(0,229,255,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+    .info-card-text h4{font-family:var(--ff-head);font-size:.85rem;font-weight:700;color:var(--white);margin-bottom:4px;}
+    .info-card-text p,.info-card-text a{font-size:.85rem;color:var(--gray2);text-decoration:none;}
+    .info-card-text a:hover{color:var(--cyan);}
+    .hours-box{background:rgba(0,229,255,0.04);border:1px solid rgba(0,229,255,0.15);border-radius:12px;padding:20px;}
+    .hours-box h4{font-family:var(--ff-head);font-size:.88rem;font-weight:700;color:var(--cyan);margin-bottom:10px;}
+    .hours-box p{font-size:.85rem;color:var(--gray2);}
+
+    /* FORM */
+    .form-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:48px;position:relative;overflow:hidden;}
+    .form-card::before{content:'';position:absolute;inset:-1px;border-radius:20px;background:linear-gradient(135deg,rgba(0,229,255,0.12),transparent 50%,rgba(21,101,192,0.12));mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;padding:1px;}
+    .form-card h3{font-family:var(--ff-head);font-size:1.3rem;font-weight:800;color:var(--white);margin-bottom:6px;}
+    .form-card p{font-size:.88rem;color:var(--gray2);margin-bottom:28px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .form-group{margin-bottom:18px;}
+    .form-group label{display:block;font-weight:600;font-size:.82rem;color:var(--white);margin-bottom:8px;letter-spacing:.04em;}
+    .form-group input,.form-group textarea,.form-group select{width:100%;padding:13px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.05);color:var(--white);font-family:var(--ff-body);font-size:.9rem;transition:all .2s;outline:none;}
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:rgba(0,229,255,0.4);background:rgba(0,229,255,0.04);box-shadow:0 0 0 3px rgba(0,229,255,0.08);}
+    .form-group input::placeholder,.form-group textarea::placeholder{color:#5a6b80;}
+    .form-group select option{background:var(--navy2);color:var(--white);}
+    .form-group textarea{min-height:120px;resize:vertical;}
+    .submit-btn{width:100%;padding:15px;border:none;border-radius:10px;font-weight:700;font-size:.95rem;background:linear-gradient(135deg,var(--cyan2),var(--blue2));color:#fff;cursor:pointer;font-family:var(--ff-head);transition:all .3s;box-shadow:0 4px 24px rgba(0,188,212,0.3);}
+    .submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,188,212,0.5);}
+    .form-note{text-align:center;font-size:.78rem;color:var(--gray2);margin-top:12px;}
+    .success-msg{display:none;background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.3);border-radius:10px;padding:20px;text-align:center;color:var(--cyan);font-weight:600;margin-top:16px;}
+
+    footer{background:var(--navy2);border-top:1px solid rgba(255,255,255,0.05);padding:60px 40px 30px;}
+    .footer-grid{max-width:var(--max);margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;margin-bottom:48px;}
+    .footer-brand img{height:44px;margin-bottom:16px;filter:drop-shadow(0 0 8px rgba(0,229,255,0.3));}
+    .footer-brand p{font-size:.85rem;color:var(--gray2);line-height:1.7;max-width:280px;}
+    .footer-socials{display:flex;gap:10px;margin-top:20px;}
+    .social-btn{width:36px;height:36px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--gray2);text-decoration:none;font-size:.85rem;transition:all .2s;}
+    .social-btn:hover{background:rgba(0,229,255,0.1);border-color:rgba(0,229,255,0.3);color:var(--cyan);}
+    .footer-col h5{font-family:var(--ff-head);font-weight:700;color:var(--white);font-size:.9rem;margin-bottom:20px;}
+    .footer-col a{display:block;color:var(--gray2);text-decoration:none;font-size:.85rem;margin-bottom:10px;transition:color .2s;}
+    .footer-col a:hover{color:var(--cyan);}
+    .footer-contact-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;font-size:.85rem;color:var(--gray2);}
+    .footer-contact-item span:first-child{color:var(--cyan);font-size:1rem;margin-top:1px;}
+    .footer-bottom{max-width:var(--max);margin:auto;display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid rgba(255,255,255,0.05);font-size:.8rem;color:var(--gray2);flex-wrap:wrap;gap:10px;}
+    .footer-bottom a{color:var(--gray2);text-decoration:none;}
+    .footer-bottom a:hover{color:var(--cyan);}
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    @media(max-width:900px){
+      .menu-toggle{display:block;}
+      nav.main-nav{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(7,13,26,0.97);backdrop-filter:blur(20px);padding:20px;border-bottom:1px solid rgba(0,229,255,0.1);}
+      nav.main-nav.open{display:flex;}
+      header{padding:0 20px;}
+      .contact-layout{grid-template-columns:1fr;}
+      .form-row{grid-template-columns:1fr;}
+      .footer-grid{grid-template-columns:1fr 1fr;}
+      section{padding:70px 20px;}
+      .form-card{padding:28px;}
+    }
+    @media(max-width:580px){.footer-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+<header id="site-header">
+  <div class="nav">
+    <a href="index.html" class="brand"><img src="xenith-logo.png" alt="Xenith Global"><span class="brand-text">XENITH GLOBAL</span></a>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <nav class="main-nav" id="main-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="industries.html">Industries</a>
+      <a href="work-with-us.html">Work With Us</a>
+      <a href="contact.html" class="nav-cta active">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-content">
+    <div class="hero-tag">Let's Connect</div>
+    <h1>Start Your <span class="accent">Growth Journey</span> Today</h1>
+    <p>Have a challenge, a project, or just a question? We respond within 24 hours and you'll speak directly with an expert — not a sales rep.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="contact-layout">
+      <!-- INFO SIDE -->
+      <div class="reveal">
+        <div class="section-label">Get In Touch</div>
+        <h3>We'd Love to Hear From You</h3>
+        <p>Whether you're looking to scale your business, automate operations, or explore new markets — we're here to help you take the next step.</p>
+        <div class="info-cards">
+          <div class="info-card">
+            <div class="info-card-icon">📍</div>
+            <div class="info-card-text"><h4>Office Location</h4><p>Hyderabad, Telangana, India</p></div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon">✉️</div>
+            <div class="info-card-text"><h4>Email Us</h4><a href="/cdn-cgi/l/email-protection#34575b5a5a515740744c515a5d405c53585b5655581a575b59"><span class="__cf_email__" data-cfemail="51323e3f3f3432251129343f382539363d3e33303d7f323e3c">[email&#160;protected]</span></a></div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon">📞</div>
+            <div class="info-card-text"><h4>Call Us</h4><p>+91 9XXXXXXXXX</p></div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-icon">🔗</div>
+            <div class="info-card-text"><h4>LinkedIn</h4><a href="https://linkedin.com" target="_blank">Follow us on LinkedIn</a></div>
+          </div>
+        </div>
+        <div class="hours-box">
+          <h4>🕐 Working Hours</h4>
+          <p>Monday – Saturday<br>9:30 AM – 7:00 PM (IST)</p>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="form-card reveal">
+        <h3>Send Us a Message</h3>
+        <p>Fill out the form and we'll get back to you within 24 hours.</p>
+        <form id="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label>Company</label>
+              <input type="text" placeholder="Your Company">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" placeholder="john@company.com" required>
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" placeholder="+91 XXXXXXXXXX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Industry</label>
+            <select>
+              <option value="">Select Industry</option>
+              <option>Finance & Fintech</option>
+              <option>Import-Export & Trade</option>
+              <option>Technology & SaaS</option>
+              <option>Retail & E-Commerce</option>
+              <option>Consulting & Services</option>
+              <option>Manufacturing</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>What can we help you with?</label>
+            <select>
+              <option value="">Select Service</option>
+              <option>Business Growth Handling</option>
+              <option>ERP & Automation</option>
+              <option>Financial Strategy & Analytics</option>
+              <option>Data Intelligence & Insights</option>
+              <option>Import & Export Consulting</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Your Message *</label>
+            <textarea placeholder="Tell us about your business challenge or goal..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">🚀 Send Message</button>
+          <p class="form-note">We typically respond within 24 business hours.</p>
+        </form>
+        <div class="success-msg" id="success-msg">✅ Thank you! Your message has been sent. We'll be in touch within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="xenith-logo.png" alt="Xenith Global">
+      <p>Empowering businesses with technology, strategy, and data intelligence to achieve measurable, sustainable growth.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="https://linkedin.com" target="_blank">in</a>
+        <a class="social-btn" href="/cdn-cgi/l/email-protection#05666a6b6b606671457d606b6c716d62696a6764692b666a68">✉</a>
+        <a class="social-btn" href="#">𝕏</a>
+      </div>
+    </div>
+    <div class="footer-col"><h5>Company</h5><a href="about.html">About Us</a><a href="services.html">Services</a><a href="industries.html">Industries</a><a href="case-studies.html">Case Studies</a><a href="work-with-us.html">Work With Us</a></div>
+    <div class="footer-col"><h5>Services</h5><a href="services.html">Business Growth</a><a href="services.html">ERP & Automation</a><a href="services.html">Financial Strategy</a><a href="services.html">Data Intelligence</a><a href="services.html">Trade Consulting</a></div>
+    <div class="footer-col"><h5>Contact</h5><div class="footer-contact-item"><span>📍</span><span>Hyderabad, Telangana, India</span></div><div class="footer-contact-item"><span>✉️</span><span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="51323e3f3f3432251129343f382539363d3e33303d7f323e3c">[email&#160;protected]</a></span></div><div class="footer-contact-item"><span>🕐</span><span>Mon–Sat: 9:30 AM – 7:00 PM IST</span></div></div>
+  </div>
+  <div class="footer-bottom"><div>© 2025 Xenith Global. All Rights Reserved.</div><div><a href="#">Privacy Policy</a> · <a href="#">Terms of Service</a></div></div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 50));
+  function toggleMenu() { document.getElementById('main-nav').classList.toggle('open'); }
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    en

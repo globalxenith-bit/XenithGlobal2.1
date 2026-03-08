@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" width="560" height="120">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c8912a"/>
+      <stop offset="50%" stop-color="#e8b86d"/>
+      <stop offset="100%" stop-color="#c8912a"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1a4fd6"/>
+      <stop offset="100%" stop-color="#4a90f5"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e1018"/>
+      <stop offset="100%" stop-color="#1c2030"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Icon mark (scaled to fit 120px height) -->
+  <g transform="translate(0,0) scale(0.6)">
+    <circle cx="100" cy="100" r="96" fill="url(#g3)"/>
+    <polygon points="100,8 182,54 182,146 100,192 18,146 18,54" 
+      fill="none" stroke="url(#g1)" stroke-width="1.5" opacity="0.6"/>
+    <path d="M55,55 L88,88 L55,145" fill="none" stroke="url(#g1)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M145,55 L112,88 L145,145" fill="none" stroke="url(#g1)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="100,78 112,100 100,122 88,100" fill="url(#g2)" opacity="0.9"/>
+    <line x1="100" y1="140" x2="100" y2="72" stroke="url(#g2)" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="100,58 92,74 108,74" fill="url(#g2)"/>
+    <circle cx="100" cy="8" r="3" fill="url(#g1)" opacity="0.8"/>
+    <circle cx="182" cy="54" r="3" fill="url(#g1)" opacity="0.6"/>
+    <circle cx="182" cy="146" r="3" fill="url(#g1)" opacity="0.6"/>
+    <circle cx="100" cy="192" r="3" fill="url(#g1)" opacity="0.8"/>
+    <circle cx="18" cy="146" r="3" fill="url(#g1)" opacity="0.6"/>
+    <circle cx="18" cy="54" r="3" fill="url(#g1)" opacity="0.6"/>
+  </g>
+
+  <!-- Vertical divider -->
+  <line x1="135" y1="20" x2="135" y2="100" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+  
+  <!-- XENITH wordmark -->
+  <text x="152" y="58" font-family="'Arial Black', sans-serif" font-size="36" font-weight="900" letter-spacing="8" fill="white">XENITH</text>
+  <!-- GLOBAL in gold, smaller, tracked out -->
+  <text x="154" y="85" font-family="'Arial', sans-serif" font-size="14" font-weight="400" letter-spacing="9" fill="url(#g1)">GLOBAL</text>
+  <!-- Tagline -->
+  <text x="153" y="105" font-family="'Arial', sans-serif" font-size="9" font-weight="300" letter-spacing="3" fill="rgba(255,255,255,0.35)">STRATEGY · TECHNOLOGY · DATA</text>
+</svg>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Business Technology Career Accelerator — Xenith Global</title>
+  <meta name="description" content="Xenith Global Career Accelerator — Launch or transition your career into ERP, enterprise technology, and digital consulting with structured training, mentorship, and placement support."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="xenith-styles.css"/>
+  <style>
+    .page-hero{padding:140px 52px 90px;background:linear-gradient(160deg,var(--bg) 0%,#0d0a1a 100%);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+    .page-hero::before{content:'';position:absolute;top:-100px;right:-100px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(200,145,42,.08) 0%,transparent 65%);pointer-events:none;}
+    .page-hero::after{content:'';position:absolute;bottom:-200px;left:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(41,98,232,.06) 0%,transparent 70%);pointer-events:none;}
+    .ph-inner{max-width:var(--max);margin:auto;position:relative;z-index:1;}
+    .ph-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold3);border:1px solid rgba(200,145,42,.35);color:var(--gold2);font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:7px 16px;border-radius:100px;margin-bottom:24px;}
+    .ph-badge span{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:blink 2s infinite;}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+    .ph-h1{font-family:var(--ff-d);font-size:clamp(3rem,8vw,9rem);line-height:.88;letter-spacing:.02em;color:var(--white);max-width:900px;}
+    .ph-h1 em{font-family:var(--ff-s);font-style:italic;color:var(--gold2);}
+    .ph-sub{font-size:1.05rem;color:var(--muted);line-height:1.78;max-width:580px;font-weight:300;margin:24px 0 36px;}
+    .ph-sub strong{color:var(--white);font-weight:500;}
+    .ph-btns{display:flex;gap:14px;flex-wrap:wrap;}
+
+    /* ABOUT PROGRAM */
+    .prog-about{background:var(--bg2);border-bottom:1px solid var(--border);}
+    .pa-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:start;}
+    .learn-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;}
+    .ll-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:all .3s;cursor:default;}
+    .ll-item:hover{border-color:rgba(200,145,42,.3);transform:translateY(-3px);}
+    .ll-icon{font-size:1.2rem;margin-bottom:8px;display:block;}
+    .ll-item h5{font-weight:700;color:var(--white);font-size:.85rem;margin-bottom:3px;}
+    .ll-item p{font-size:.75rem;color:var(--muted);line-height:1.5;}
+
+    /* SUPPORT */
+    .support-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;}
+    .sg{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;transition:all .3s;}
+    .sg:hover{border-color:rgba(200,145,42,.3);transform:translateY(-4px);}
+    .sg-num{font-family:var(--ff-d);font-size:2.5rem;color:var(--gold2);line-height:1;margin-bottom:8px;}
+    .sg h4{font-weight:700;color:var(--white);font-size:.88rem;margin-bottom:4px;}
+    .sg p{font-size:.77rem;color:var(--muted);line-height:1.6;}
+
+    /* COLLEGE */
+    .college-sec{background:linear-gradient(135deg,#0a0c18,#0e1020);border-top:1px solid var(--border);}
+    .college-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+    .coll-methods{display:flex;flex-direction:column;gap:12px;margin-top:32px;}
+    .cm{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:18px;transition:all .3s;}
+    .cm:hover{border-color:rgba(200,145,42,.3);}
+    .cm-num{font-family:var(--ff-d);font-size:1.8rem;color:var(--gold);line-height:1;min-width:36px;}
+    .cm h4{font-weight:700;color:var(--white);font-size:.88rem;margin-bottom:3px;}
+    .cm p{font-size:.77rem;color:var(--muted);line-height:1.6;}
+    .college-right{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:40px;}
+    .cr-title{font-family:var(--ff-d);font-size:2rem;color:var(--white);margin-bottom:20px;letter-spacing:.04em;}
+    .cr-feature{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);font-size:.85rem;color:var(--muted);}
+    .cr-feature:last-child{border-bottom:none;}
+    .cr-feature::before{content:'✓';color:var(--gold);font-weight:700;font-size:.85rem;flex-shrink:0;}
+
+    /* APPLY FORM */
+    .apply-sec{background:var(--bg);}
+    .form-wrap{max-width:700px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:56px;}
+    .form-title{font-family:var(--ff-d);font-size:2.8rem;color:var(--white);letter-spacing:.06em;margin-bottom:8px;}
+    .form-sub{font-size:.88rem;color:var(--muted);margin-bottom:36px;}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .form-group{display:flex;flex-direction:column;gap:6px;}
+    .form-group.full{grid-column:span 2;}
+    label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+    input,select,textarea{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--white);font-family:var(--ff-b);font-size:.88rem;transition:border-color .2s;outline:none;}
+    input:focus,select:focus,textarea:focus{border-color:var(--gold);}
+    select{cursor:pointer;}
+    select option{background:var(--bg2);}
+    textarea{resize:vertical;min-height:100px;}
+    .form-submit{margin-top:24px;width:100%;padding:16px;background:var(--gold);color:var(--bg);border:none;border-radius:100px;font-weight:700;font-size:.92rem;letter-spacing:.06em;cursor:pointer;transition:all .3s;font-family:var(--ff-b);}
+    .form-submit:hover{background:var(--gold2);box-shadow:0 0 40px rgba(200,145,42,.4);transform:scale(1.02);}
+    .form-note{font-size:.72rem;color:var(--muted);text-align:center;margin-top:14px;line-height:1.6;}
+
+    @media(max-width:900px){
+      .pa-grid,.college-inner{grid-template-columns:1fr;gap:40px;}
+      .support-grid{grid-template-columns:1fr 1fr;}
+      .page-hero{padding:110px 20px 70px;}
+      .form-grid{grid-template-columns:1fr;}
+      .form-group.full{grid-column:span 1;}
+      .form-wrap{padding:32px 24px;}
+      .learn-list{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+<div id="cdot"></div><div id="caura"></div>
+<div id="loader"><div class="l-word">XENITH <em>GLOBAL</em></div><div class="l-track"><div class="l-fill" id="lf"></div></div><div class="l-pct" id="lp">0%</div></div>
+
+<header id="hdr">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand-svg">
+      <svg width="160" height="44" viewBox="0 0 560 154" fill="none"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8912a"/><stop offset="50%" stop-color="#e8b86d"/><stop offset="100%" stop-color="#c8912a"/></linearGradient><linearGradient id="lg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#1a4fd6"/><stop offset="100%" stop-color="#4a90f5"/></linearGradient></defs><polygon points="64,4 116,34 116,94 64,124 12,94 12,34" fill="#0e1018" stroke="url(#lg1)" stroke-width="1.2" opacity=".7"/><path d="M34,36 L56,64 L34,92" fill="none" stroke="url(#lg1)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M94,36 L72,64 L94,92" fill="none" stroke="url(#lg1)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="64,52 72,64 64,76 56,64" fill="url(#lg2)" opacity=".9"/><line x1="64" y1="88" x2="64" y2="47" stroke="url(#lg2)" stroke-width="3.5" stroke-linecap="round"/><polygon points="64,38 58,50 70,50" fill="url(#lg2)"/><line x1="132" y1="20" x2="132" y2="108" stroke="rgba(255,255,255,0.1)" stroke-width="1"/><text x="148" y="68" font-family="'Arial Black',Impact,sans-serif" font-size="40" font-weight="900" letter-spacing="5" fill="white">XENITH</text><text x="150" y="94" font-family="Arial,sans-serif" font-size="15" font-weight="400" letter-spacing="10" fill="url(#lg1)">GLOBAL</text><text x="149" y="114" font-family="Arial,sans-serif" font-size="9.5" font-weight="300" letter-spacing="3.5" fill="rgba(255,255,255,0.28)">STRATEGY · TECHNOLOGY · DATA</text></svg>
+    </a>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+    <nav class="links" id="nav-links">
+      <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+      <a href="career-accelerator.html" class="nav-career">Career Accelerator ✦</a>
+      <a href="case-studies.html">Case Studies</a><a href="work-with-us.html">Partner With Us</a>
+      <a href="#apply" class="nav-accent">Apply Now →</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="ph-inner r">
+    <div class="ph-badge"><span></span>NEW — XENITH GLOBAL PROGRAM 2025</div>
+    <h1 class="ph-h1">BUSINESS<br>TECHNOLOGY<br><em>Career Accelerator</em></h1>
+    <p class="ph-sub">Build a career in <strong>ERP, enterprise technology, and digital consulting</strong> — with structured training, real industry exposure, mentorship, and continuous placement support until you land your role.</p>
+    <div class="ph-btns">
+      <a href="#apply" class="btn-gold">Apply for the Program →</a>
+      <a href="#college" class="btn-border-gold">Partner With Us (Colleges)</a>
+      <a href="#about" class="btn-ctag" style="padding:14px 24px">Learn More ↓</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT PROGRAM -->
+<section class="sec prog-about" id="about">
+  <div class="wrap pa-grid">
+    <div class="rl">
+      <div class="overtitle">About the Program</div>
+      <div class="dxl" style="font-size:clamp(2.4rem,4vw,5rem)">PRACTICAL.<br>INDUSTRY-LED.<br><em>Results-Driven.</em></div>
+      <p class="body-t" style="margin-top:20px">The Xenith Global Business Technology Career Accelerator is designed for individuals who want to build a strong career in enterprise technology consulting and digital business solutions. We focus on <strong>real industry exposure rather than theoretical training.</strong></p>
+      <div class="learn-list">
+        <div class="ll-item r"><span class="ll-icon">⚙️</span><h5>Enterprise Technology Ecosystem</h5><p>ERP platforms, SaaS products, and digital business systems</p></div>
+        <div class="ll-item r"><span class="ll-icon">🧩</span><h5>Business Problem Solving</h5><p>How organizations adopt technology to improve operations and efficiency</p></div>
+        <div class="ll-item r"><span class="ll-icon">🤝</span><h5>Client Consulting Approach</h5><p>Understanding requirements and recommending technology solutions</p></div>
+        <div class="ll-item r"><span class="ll-icon">🎤</span><h5>Communication & Presentation</h5><p>Professional articulation and stakeholder interaction skills</p></div>
+        <div class="ll-item r"><span class="ll-icon">💼</span><h5>Real Project Exposure</h5><p>Hands-on work with actual business use cases and scenarios</p></div>
+        <div class="ll-item r"><span class="ll-icon">📊</span><h5>Data & Analytics Basics</h5><p>Understanding data-driven decision making in modern organizations</p></div>
+      </div>
+    </div>
+    <div class="rr">
+      <div class="overtitle">Career Support System</div>
+      <div class="dxl" style="font-size:clamp(2rem,3vw,3.5rem)">WE SUPPORT YOU<br><em>Until You Land<br>Your Role.</em></div>
+      <p class="body-t" style="margin-top:16px">Our objective is not just training — but <strong>career transition</strong>. We support candidates until they successfully land industry roles.</p>
+      <div class="support-grid">
+        <div class="sg r"><div class="sg-num">01</div><h4>Structured Training</h4><p>Industry-focused curriculum that prepares you for real roles</p></div>
+        <div class="sg r"><div class="sg-num">02</div><h4>Mentorship</h4><p>Direct guidance from Xenith Global's industry professionals</p></div>
+        <div class="sg r"><div class="sg-num">03</div><h4>Project Exposure</h4><p>Hands-on work with real business cases and live scenarios</p></div>
+        <div class="sg r"><div class="sg-num">04</div><h4>Resume Support</h4><p>Professional profile building and resume refinement</p></div>
+        <div class="sg r"><div class="sg-num">05</div><h4>Interview Prep</h4><p>Mock interviews and preparation for consulting-style rounds</p></div>
+        <div class="sg r"><div class="sg-num">06</div><h4>Placement Assistance</h4><p>Continuous support and connections until you're placed</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COLLEGE PARTNERSHIP -->
+<section class="sec college-sec" id="college">
+  <div class="wrap college-inner">
+    <div class="rl">
+      <div class="overtitle">For Colleges & Institutions</div>
+      <div class="dxl" style="font-size:clamp(2rem,3.5vw,4.5rem)">PARTNER WITH<br>XENITH <em>Global</em></div>
+      <p class="body-t" style="margin-top:18px">We collaborate with colleges and institutions to help students build careers in the growing enterprise technology and consulting sector.</p>
+      <div class="coll-methods">
+        <div class="cm r"><div class="cm-num">01</div><div><h4>Career Readiness Workshops</h4><p>Live sessions on enterprise technology careers, ERP basics, and consulting skills</p></div></div>
+        <div class="cm r"><div class="cm-num">02</div><div><h4>Industry Orientation Sessions</h4><p>What ERP consulting really looks like — real projects, real roles, real opportunities</p></div></div>
+        <div class="cm r"><div class="cm-num">03</div><div><h4>Skill Acceleration Programs</h4><p>Short-term intensive programs to make students industry-ready before graduation</p></div></div>
+        <div class="cm r"><div class="cm-num">04</div><div><h4>Internship Opportunities</h4><p>Direct internship pipeline from Xenith Global to your student community</p></div></div>
+        <div class="cm r"><div class="cm-num">05</div><div><h4>Career Transition Support</h4><p>End-to-end placement and career support for your students</p></div></div>
+      </div>
+      <div style="margin-top:28px"><a href="#apply" class="btn-gold">Connect With Us →</a></div>
+    </div>
+    <div class="college-right rr">
+      <div class="cr-title">WHAT YOU GET</div>
+      <div class="cr-feature">Access to Xenith Global's structured career programs</div>
+      <div class="cr-feature">Industry experts as guest speakers and mentors</div>
+      <div class="cr-feature">Career workshops delivered at your institution</div>
+      <div class="cr-feature">Internship and placement pipeline for your students</div>
+      <div class="cr-feature">Co-branded career acceleration programs</div>
+      <div class="cr-feature">Industry-aligned curriculum recommendations</div>
+      <div cr-feature>Ongoing partnership with a growing consulting firm</div>
+      <div style="margin-top:28px;padding:20px;background:var(--gold3);border-radius:12px;border:1px solid rgba(200,145,42,.25)">
+        <div style="font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Best Fit For</div>
+        <div style="font-size:.85rem;color:var(--muted);line-height:1.7">MBA colleges · BBA programs · B.Tech colleges · B.Com departments · Engineering institutions · Career cells & T&P departments</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY FORM -->
+<section class="sec apply-sec" id="apply">
+  <div class="wrap">
+    <div class="section-intro r" style="text-align:center;margin-bottom:48px">
+      <div class="overtitle" style="justify-content:center">Applications Open</div>
+      <div class="dxl" style="font-size:clamp(2.5rem,5vw,6rem)">APPLY NOW</div>
+      <p style="font-size:.95rem;color:var(--muted);margin-top:12px;font-weight:300">Fill in your details and our team will reach out within 48 hours</p>
+    </div>
+    <div class="form-wrap r">
+      <div class="form-title">YOUR APPLICATION</div>
+      <div class="form-sub">All fields are required. We respond within 48 business hours.</div>
+      <div class="form-grid">
+        <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name" required/></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 XXXXX XXXXX" required/></div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com" required/></div>
+        <div class="form-group"><label>Current Status</label>
+          <select required>
+            <option value="" disabled selected>Select your status</option>
+            <option>Fresh Graduate (0–1 year)</option>
+            <option>Early Professional (1–3 years)</option>
+            <option>Career Switcher (3+ years)</option>
+            <option>Student (Final Year)</option>
+            <option>College / Institution</option>
+          </select>
+        </div>
+        <div class="form-group"><label>College / Company</label><input type="text" placeholder="Your college or company name"/></div>
+        <div class="form-group"><label>City / Location</label><input type="text" placeholder="Your city"/></div>
+        <div class="form-group full"><label>Interested In</label>
+          <select required>
+            <option value="" disabled selected>Select program interest</option>
+            <option>Business Technology Career Accelerator (Individual)</option>
+            <option>Graduate Career Launch Program</option>
+            <option>Career Transition Program (Professional)</option>
+            <option>College Partnership Program</option>
+            <option>Internship Opportunities</option>
+          </select>
+        </div>
+        <div class="form-group full"><label>Tell us about yourself</label><textarea placeholder="Brief background — what you're looking for and what interests you about enterprise technology / ERP consulting"></textarea></div>
+      </div>
+      <button class="form-submit" onclick="handleSubmit(event)">SUBMIT APPLICATION →</button>
+      <p class="form-note">By submitting, you agree to be contacted by Xenith Global regarding this program.<br>Your data is never shared with third parties.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-top">
+    <div class="fb">
+      <svg width="140" height="38" viewBox="0 0 560 154" fill="none"><defs><linearGradient id="flg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c8912a"/><stop offset="100%" stop-color="#e8b86d"/></linearGradient><linearGradient id="flg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#1a4fd6"/><stop offset="100%" stop-color="#4a90f5"/></linearGradient></defs><polygon points="64,4 116,34 116,94 64,124 12,94 12,34" fill="#0e1018" stroke="url(#flg1)" stroke-width="1.2" opacity=".6"/><path d="M34,36 L56,64 L34,92" fill="none" stroke="url(#flg1)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M94,36 L72,64 L94,92" fill="none" stroke="url(#flg1)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="64,52 72,64 64,76 56,64" fill="url(#flg2)" opacity=".9"/><line x1="64" y1="88" x2="64" y2="47" stroke="url(#flg2)" stroke-width="3.5" stroke-linecap="round"/><polygon points="64,38 58,50 70,50" fill="url(#flg2)"/><line x1="132" y1="20" x2="132" y2="108" stroke="rgba(255,255,255,0.08)" stroke-width="1"/><text x="148" y="68" font-family="'Arial Black',Impact,sans-serif" font-size="40" font-weight="900" letter-spacing="5" fill="white">XENITH</text><text x="150" y="94" font-family="Arial,sans-serif" font-size="15" font-weight="400" letter-spacing="10" fill="url(#flg1)">GLOBAL</text></svg>
+      <p>Empowering businesses and careers through technology, strategy, and execution.</p>
+      <div class="f-social"><a class="fsoc" href="https://linkedin.com" target="_blank">in</a><a class="fsoc" href="mailto:connect@xenithglobal.com">✉</a></div>
+    </div>
+    <div class="f-col"><h5>Program</h5><a href="#about">About the Program</a><a href="#college">College Partnership</a><a href="#apply">Apply Now</a></div>
+    <div class="f-col"><h5>Company</h5><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div>
+    <div class="f-col"><h5>Contact</h5><div class="frow"><em>✉</em>connect@xenithglobal.com</div><div class="frow"><em>📍</em>Hyderabad, Telangana</div></div>
+  </div>
+  <div class="f-btm"><span>© 2025 Xenith Global Career Accelerator. All Rights Reserved.</span></div>
+</footer>
+
+<script src="xenith-main.js"></script>
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+  const btn=e.target;btn.textContent='APPLICATION SUBMITTED ✓';btn.style.background='#2d7d46';btn.disabled=true;
+  setTimeout(()=>{btn.textContent='SUBMIT APPLICATION →';btn.style.background='';btn.disabled=false;},4000);
+}
+</script>
+</body>
+</html>
